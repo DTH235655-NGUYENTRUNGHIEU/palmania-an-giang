@@ -12,10 +12,12 @@ $keyword = $keyword ?? '';
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= Security::e($pageTitle) ?></title>
   <meta name="description" content="<?= Security::e($metaDesc) ?>">
+  <link rel="icon" type="image/png" href="/assets/images/favicon.png">
+  <meta property="og:image" content="/assets/images/logo-palmania-card.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/palmania.css">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/palmania.css?v=1.2">
 </head>
 <body>
   <div class="top-bar">
@@ -24,17 +26,11 @@ $keyword = $keyword ?? '';
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="/" class="brand-link">
-        <svg width="38" height="38" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <path d="M32 30C27 18 14 14 8 18C15 19 23 23 28 32" fill="#1E4D2B"/>
-          <path d="M32 30C22 14 26 6 32 4C38 6 42 14 32 30Z" fill="#4C7F49"/>
-          <path d="M32 30C37 18 50 14 56 18C49 19 41 23 36 32" fill="#1E4D2B"/>
-          <path d="M29 31H35L37 56H27L29 31Z" fill="#7A4A1F"/>
-          <path d="M48 36C48 36 55 44 55 49C55 52.8 51.9 56 48 56C44.1 56 41 52.8 41 49C41 44 48 36 48 36Z" fill="#D4A017"/>
-        </svg>
+      <a href="/" class="brand-link" aria-label="Palmania An Giang — Trang chủ">
+        <img src="/assets/images/logo-palmania-mark.png" alt="Logo cây thốt nốt Palmania An Giang" class="brand-mark-img" width="37" height="42">
         <span class="brand-wordmark">
           <span class="brand-name">Palmania</span>
-          <span class="brand-sub">An Giang · Thốt Nốt</span>
+          <span class="brand-sub">An Giang</span>
         </span>
       </a>
 
@@ -65,7 +61,9 @@ $keyword = $keyword ?? '';
     <div class="container">
       <div class="footer-grid">
         <div>
-          <h4>Palmania An Giang</h4>
+          <a href="/" class="footer-logo-badge" aria-label="Palmania An Giang">
+            <img src="/assets/images/logo-palmania-full.png" alt="Palmania An Giang — Tinh hoa từ cây thốt nốt">
+          </a>
           <p style="font-size: 13.5px; margin: 0;">Tinh hoa từ cây thốt nốt vùng Bảy Núi (Tri Tôn – Tịnh Biên, An Giang). Cam kết nguyên chất 100%, xuất kho chuẩn FEFO và minh bạch mã QR truy xuất nguồn gốc từng lô.</p>
         </div>
         <div>
