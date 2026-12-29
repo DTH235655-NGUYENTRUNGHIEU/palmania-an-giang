@@ -18,9 +18,37 @@ final class Response
         $viewPath = dirname(__DIR__, 2) . '/views/' . ltrim($viewName, '/') . '.php';
         if (!is_file($viewPath)) {
             http_response_code(500);
-            echo 'View not found: ' . htmlspecialchars($viewName, ENT_QUOTES, 'UTF-8');
+            echo 'View not found: ' . Security::e($viewName);
             return;
         }
         require $viewPath;
+    }
+
+    public static function render(string $viewName, array $data = [], string $layout = 'layouts/main', int $status = 200): void
+    {
+        http_response_code($status);
+        $viewPath = dirname(__DIR__, 2) . '/views/' . ltrim($viewName, '/') . '.php';
+        $layoutPath = dirname(__DIR__, 2) . '/views/' . ltrim($layout, '/') . '.php';
+
+        if (!is_file($viewPath) || !is_file($layoutPath)) {
+            http_response_code(500);
+            echo 'Template not found.';
+            return;
+        }
+
+        extract($data, EXTR_SKIP);
+        ob_start();
+        require $viewPath;
+        $content = (string) ob_get_clean();
+
+        require $layoutPath;
+    }
+
+    public static function notFound(string $message = 'Trang bạn tìm không tồn tại hoặc sản phẩm đã ngừng kinh doanh.'): void
+    {
+        self::render('pages/404', [
+            'pageTitle' => 'Không tìm thấy trang — Palmania An Giang',
+            'message'   => $message,
+        ], 'layouts/main', 404);
     }
 }

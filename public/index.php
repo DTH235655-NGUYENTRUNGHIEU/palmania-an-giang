@@ -6,7 +6,6 @@ use App\Core\Database;
 use App\Core\Env;
 use App\Core\Response;
 use App\Core\Router;
-use App\Modules\Catalog\CatalogService;
 
 define('ROOT_DIR', dirname(__DIR__));
 
@@ -22,22 +21,6 @@ $appCfg = require ROOT_DIR . '/config/app.php';
 date_default_timezone_set($appCfg['timezone']);
 
 $router = new Router();
-
-// Trang chủ kiểm tra kết nối DB và danh sách sản phẩm Palmania
-$router->get('/', static function () use ($appCfg): void {
-    $dbStatus = 'OK';
-    $products = [];
-    try {
-        $products = (new CatalogService())->getFeaturedCatalog();
-    } catch (Throwable $e) {
-        $dbStatus = $appCfg['debug'] ? $e->getMessage() : 'Database connection error';
-    }
-    Response::view('pages/home', [
-        'appName'  => $appCfg['name'],
-        'dbStatus' => $dbStatus,
-        'products' => $products,
-    ]);
-});
 
 // Endpoint kiểm tra sức khỏe hệ thống & đếm đủ 19 bảng MySQL
 $router->get('/health', static function (): void {
