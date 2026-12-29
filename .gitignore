@@ -1,0 +1,22 @@
+# Biến môi trường & bí mật (TUYỆT ĐỐI KHÔNG ĐẨY LÊN GITHUB)
+.env
+.env.local
+.env.*.local
+
+# Thư viện & file tạm
+/vendor/
+/node_modules/
+storage/logs/*.log
+storage/cache/*
+!storage/cache/.gitkeep
+storage/uploads/*
+!storage/uploads/.gitkeep
+!storage/uploads/.htaccess
+
+# Hệ điều hành & IDE
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
